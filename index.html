@@ -70,7 +70,9 @@ figure button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 figure img{width:100%;height:auto;display:block;background:var(--panel)}
 figcaption{font-size:15px;line-height:1.5;margin-top:10px;max-width:70ch}
 .credit{display:block;font-size:12.5px;color:var(--mute);margin-top:4px}
+.sub{font:700 22px/1.2 Archivo,sans-serif;margin:clamp(28px,4vw,48px) 0 18px}
 .lead{margin-bottom:clamp(28px,4vw,48px)}
+.lead img{max-height:78vh;width:auto;max-width:100%;margin:0 auto}
 .lead figcaption{font-size:16.5px}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.6vw,34px) clamp(14px,2vw,26px);align-items:start}
 .grid figure img{aspect-ratio:3/2;object-fit:cover}
@@ -123,7 +125,7 @@ dialog::backdrop{background:rgba(8,8,7,.94)}
   <div class="index">
     <a href="#factual"><span class="num">01</span><h3>Factual</h3><small>Caravana de Guilherme Cortez na UFSC</small></a>
     <a href="#documental"><span class="num">02</span><h3>Documental</h3><small>A UFSC depois que escurece</small></a>
-    <a href="#perfil"><span class="num">03</span><h3>Perfil</h3><small>Em breve</small></a>
+    <a href="#perfil"><span class="num">03</span><h3>Perfil</h3><small>Colegas de lente e os meninos do grau</small></a>
     <a href="#grande-reportagem"><span class="num">04</span><h3>Grande reportagem</h3><small>A memória do Figueirense no Scarpelli</small></a>
   </div>
 </div></div>
@@ -161,10 +163,22 @@ dialog::backdrop{background:rgba(8,8,7,.94)}
 </div></section>
 
 <section class="pauta band" id="perfil"><div class="wrap">
-  <div class="soon">
-    <div><span class="num" style="font:700 13px Archivo,sans-serif;color:var(--red)">03 · Perfil</span><h2 style="font:800 clamp(30px,4vw,44px)/1.06 Archivo,sans-serif;margin:6px 0 0">Em breve</h2><p>Ensaio de perfil em produção.</p></div>
-    <div class="frames" aria-hidden="true"><div>1</div><div>2</div><div>3</div></div>
+  <div class="head">
+    <div>
+      <span class="num">03 · Perfil</span>
+      <h2>Duas formas de olhar para alguém</h2>
+      <p class="kind">Campus Trindade da UFSC, noite de 20 de outubro de 2026</p>
+    </div>
+    <div class="text">
+      <p>Os dois ensaios saíram de um exercício de perfil feito à noite, durante uma saída da turma pelo campus. O primeiro olha para quem estava do outro lado da câmera: colegas da disciplina fotografando, rindo e olhando o celular.</p>
+      <p>O segundo acompanha um grupo de meninos que empinava bicicleta numa rua fechada com cones. As fotos tentam mostrar o grupo pelo que ele faz: as manobras, as pausas entre uma volta e outra, a conversa na beira da rua. Os meninos não são identificados.</p>
+      <p class="meta">11 fotos em dois ensaios · Clique numa foto para ampliar</p>
+    </div>
   </div>
+  <h3 class="sub">Colegas de lente</h3>
+  <div id="g-perfil1"></div>
+  <h3 class="sub">Os meninos do grau</h3>
+  <div id="g-perfil2"></div>
 </div></section>
 
 <section class="pauta band" id="grande-reportagem"><div class="wrap">
@@ -245,6 +259,21 @@ const grande=[
  ["GR_0238","Rô, fundadora da Torcida Elas, a primeira torcida feminina do Figueirense, ao lado da faixa da torcida."],
  ["GR_0244","O brinco com o escudo do Figueirense que Rô usava no dia."]
 ];
+const perfil1=[
+ ["DSC_4740","Um colega da disciplina sorri para a câmera, com a alça da Nikon no pescoço."],
+ ["DSC_4735","De óculos e com a câmera a tiracolo, um colega olha para cima, entre as luzes do campus."],
+ ["DSC_4737","Um colega fotografa no saguão de um dos centros de ensino da UFSC enquanto estudantes passam ao fundo."],
+ ["DSC_4741","No celular de um colega, a convocação para o ato \"Floripa com Lula\", marcado para o Largo da Catedral."]
+];
+const perfil2=[
+ ["DSC_4725","Um dos meninos empina a bicicleta branca diante de uma tenda."],
+ ["DSC_4718","De camiseta vermelha e chinelo, outro menino passa empinando. A câmera acompanhou o movimento, e o fundo ficou borrado."],
+ ["DSC_4721","Com a camisa 12, um menino segura o grau ao lado de um cone."],
+ ["DSC_4715","Uma curva entre os cones que marcavam o trecho da rua usado para as manobras."],
+ ["DSC_4719","Pausa entre uma volta e outra: dois meninos param as bicicletas na beira da rua."],
+ ["DSC_4728","O grupo reunido na rua, à espera da próxima volta."],
+ ["DSC_4706","De capuz, um dos meninos olha para baixo durante a pausa."]
+];
 const all=[];
 const fig=(p,i,cls)=>`<figure class="${cls}"><button type="button" data-i="${i}" aria-label="Ampliar foto"><img src="fotos/${p[0]}.jpg" alt="${p[1].replace(/"/g,'&quot;')}" loading="${i<2?'eager':'lazy'}"></button><figcaption>${p[1]}</figcaption></figure>`;
 const build=(id,list)=>{
@@ -252,7 +281,7 @@ const build=(id,list)=>{
   const [first,...rest]=list;
   document.getElementById(id).innerHTML=fig(first,start,'lead')+'<div class="grid">'+rest.map((p,k)=>fig(p,start+1+k,'')).join('')+'</div>';
 };
-build('g-factual',factual);build('g-documental',documental);build('g-grande',grande);
+build('g-factual',factual);build('g-documental',documental);build('g-perfil1',perfil1);build('g-perfil2',perfil2);build('g-grande',grande);
 
 const pick=["DSC_4831","DSC_5224","DSC_4687","DSC_5179","DSC_4637","DSC_5234","DSC_4714","DSC_5201"];
 document.getElementById('sheet').innerHTML='<div class="tag"><span>Folha de contato</span><b>2026</b></div>'+pick.map(n=>`<img src="fotos/${n}.jpg" alt="" loading="eager">`).join('');
