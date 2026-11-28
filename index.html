@@ -291,6 +291,11 @@ const perfil2=[
 const all=[];
 const fig=(p,i,cls)=>`<figure class="${cls}"><button type="button" data-i="${i}" aria-label="Ampliar foto"><img src="fotos/${p[0]}.jpg" alt="${p[1].replace(/"/g,'&quot;')}" loading="${i<2?'eager':'lazy'}"></button><figcaption>${p[1]}</figcaption></figure>`;
 const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const buildGrid=(id,list)=>{
+  const start=all.length;list.forEach(p=>all.push(p));
+  const [first,...rest]=list;
+  document.getElementById(id).innerHTML=fig(first,start,'lead')+'<div class="grid">'+rest.map((p,k)=>fig(p,start+1+k,'')).join('')+'</div>';
+};
 const build=(id,list)=>{
   const start=all.length;list.forEach(p=>all.push(p));const n=list.length;
   document.getElementById(id).innerHTML='<div class="story">'+list.map((p,k)=>`<section class="step" aria-label="Foto ${k+1} de ${n}">
@@ -299,7 +304,7 @@ const build=(id,list)=>{
     <div class="cap"><span class="count">${String(k+1).padStart(2,'0')} / ${String(n).padStart(2,'0')}</span><p>${p[1]}</p></div>
   </section>`).join('')+'</div>';
 };
-build('g-factual',factual);build('g-documental',documental);build('g-perfil1',perfil1);build('g-perfil2',perfil2);build('g-grande',grande);
+buildGrid('g-factual',factual);buildGrid('g-documental',documental);buildGrid('g-perfil1',perfil1);buildGrid('g-perfil2',perfil2);build('g-grande',grande);
 const stepObs=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)),{rootMargin:'-35% 0px -35% 0px'});
 document.querySelectorAll('.step').forEach(el=>stepObs.observe(el));
 
