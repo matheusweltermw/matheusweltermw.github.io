@@ -42,6 +42,7 @@ nav a:hover,nav a:focus-visible{color:var(--ink)}
 .cover{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,4vw,56px);align-items:end}
 .cover h1{font-size:clamp(36px,5.4vw,58px);line-height:1.04;margin:0 0 18px;font-weight:800;text-wrap:balance}
 .cover p{margin:0 0 10px;color:var(--mute);max-width:46ch}
+.cover .credit-all{font-family:Archivo,sans-serif;font-size:14px;color:var(--mute);margin-bottom:16px}
 .cover .course{color:var(--ink);font-family:Archivo,sans-serif;font-weight:500;font-size:17px}
 .sheet{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:#0a0a09;padding:14px 10px;border-radius:2px}
 .sheet img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;filter:grayscale(.15)}
@@ -111,6 +112,7 @@ dialog::backdrop{background:rgba(8,8,7,.94)}
     <div>
       <h1>Matheus Almeida Welter</h1>
       <p class="course">Estudos Avançados em Fotojornalismo I</p>
+      <p class="credit-all">Todas as fotos: Matheus Welter</p>
       <p>Portfólio da disciplina do curso de Jornalismo da UFSC. Quatro pautas: factual, documental, perfil e grande reportagem.</p>
     </div>
     <div class="sheet" id="sheet" aria-hidden="true"></div>
@@ -175,7 +177,7 @@ dialog::backdrop{background:rgba(8,8,7,.94)}
 
 <footer class="band"><div class="wrap">
   <span>Matheus Almeida Welter · Jornalismo, UFSC</span>
-  <span>Estudos Avançados em Fotojornalismo I · Todas as fotos: Matheus Welter</span>
+  <span>Estudos Avançados em Fotojornalismo I</span>
 </div></footer>
 
 <dialog id="lb" aria-label="Foto ampliada">
@@ -215,7 +217,7 @@ const documental=[
  ["DSC_5202","Um estudante lê na seção de referência da BU, visto entre duas estantes."]
 ];
 const all=[];
-const fig=(p,i,cls)=>`<figure class="${cls}"><button type="button" data-i="${i}" aria-label="Ampliar foto"><img src="fotos/${p[0]}.jpg" alt="${p[1].replace(/"/g,'&quot;')}" loading="${i<2?'eager':'lazy'}"></button><figcaption>${p[1]}<span class="credit">Foto: Matheus Welter</span></figcaption></figure>`;
+const fig=(p,i,cls)=>`<figure class="${cls}"><button type="button" data-i="${i}" aria-label="Ampliar foto"><img src="fotos/${p[0]}.jpg" alt="${p[1].replace(/"/g,'&quot;')}" loading="${i<2?'eager':'lazy'}"></button><figcaption>${p[1]}</figcaption></figure>`;
 const build=(id,list)=>{
   const start=all.length;list.forEach(p=>all.push(p));
   const [first,...rest]=list;
@@ -228,7 +230,7 @@ document.getElementById('sheet').innerHTML='<div class="tag"><span>Folha de cont
 
 const lb=document.getElementById('lb'),im=document.getElementById('lb-img'),cap=document.getElementById('lb-cap');
 let cur=0;
-const show=i=>{cur=(i+all.length)%all.length;im.src=`fotos/${all[cur][0]}.jpg`;im.alt=all[cur][1];cap.textContent=all[cur][1]+' Foto: Matheus Welter.';};
+const show=i=>{cur=(i+all.length)%all.length;im.src=`fotos/${all[cur][0]}.jpg`;im.alt=all[cur][1];cap.textContent=all[cur][1];};
 document.addEventListener('click',e=>{const b=e.target.closest('figure button');if(!b)return;show(+b.dataset.i);try{lb.showModal()}catch(err){lb.setAttribute('open','')}});
 document.getElementById('lb-prev').onclick=()=>show(cur-1);
 document.getElementById('lb-next').onclick=()=>show(cur+1);
