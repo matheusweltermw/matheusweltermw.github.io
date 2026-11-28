@@ -124,7 +124,7 @@ dialog::backdrop{background:rgba(8,8,7,.94)}
     <a href="#factual"><span class="num">01</span><h3>Factual</h3><small>Caravana de Guilherme Cortez na UFSC</small></a>
     <a href="#documental"><span class="num">02</span><h3>Documental</h3><small>A UFSC depois que escurece</small></a>
     <a href="#perfil"><span class="num">03</span><h3>Perfil</h3><small>Em breve</small></a>
-    <a href="#grande-reportagem"><span class="num">04</span><h3>Grande reportagem</h3><small>Em breve</small></a>
+    <a href="#grande-reportagem"><span class="num">04</span><h3>Grande reportagem</h3><small>A memória do Figueirense no Scarpelli</small></a>
   </div>
 </div></div>
 
@@ -168,10 +168,19 @@ dialog::backdrop{background:rgba(8,8,7,.94)}
 </div></section>
 
 <section class="pauta band" id="grande-reportagem"><div class="wrap">
-  <div class="soon">
-    <div><span class="num" style="font:700 13px Archivo,sans-serif;color:var(--red)">04 · Grande reportagem</span><h2 style="font:800 clamp(30px,4vw,44px)/1.06 Archivo,sans-serif;margin:6px 0 0">Em breve</h2><p>Grande reportagem em produção.</p></div>
-    <div class="frames" aria-hidden="true"><div>1</div><div>2</div><div>3</div></div>
+  <div class="head">
+    <div>
+      <span class="num">04 · Grande reportagem</span>
+      <h2>A memória do Figueirense guardada no Scarpelli</h2>
+      <p class="kind">Memorial do Figueirense, Estádio Orlando Scarpelli, Estreito, Florianópolis, 29 de maio de 2026</p>
+    </div>
+    <div class="text">
+      <p>O Memorial do Figueirense fica dentro do Estádio Orlando Scarpelli, no Estreito. Foi inaugurado em 12 de junho de 2001, no aniversário de 80 anos do clube, e reúne troféus, camisas, flâmulas, fotografias e documentos de mais de um século de história. Quem cuida do acervo é a historiadora Lidiane Teixeira Costeira.</p>
+      <p>A visita passou pelas salas do memorial e pelo arquivo histórico, onde ficam as fotos e os papéis que não estão em exposição, e seguiu pelo estádio num dia sem jogo: arquibancadas vazias, funcionários pintando os degraus, o vestiário arrumado. Na arquibancada estava Rô, fundadora da Torcida Elas, a primeira torcida feminina do Figueirense.</p>
+      <p class="meta">18 imagens. Parte delas são frames de vídeo · Clique numa foto para ampliar</p>
+    </div>
   </div>
+  <div id="g-grande"></div>
 </div></section>
 </main>
 
@@ -216,6 +225,26 @@ const documental=[
  ["DSC_5202","Um estudante lê na seção de referência da BU, visto entre duas estantes."],
  ["DSC_5221","Estudante de mochila deixa a BU no fim da noite."]
 ];
+const grande=[
+ ["GR_0211F","A arquibancada coberta do Orlando Scarpelli, vazia numa manhã sem jogo."],
+ ["GR_0264","Fachada do estádio, no Estreito. O Memorial do Figueirense funciona dentro do Scarpelli."],
+ ["GR_0038","Busto de Orlando Scarpelli, o dirigente que dá nome ao estádio, exposto no memorial."],
+ ["GR_0099","A historiadora Lidiane Teixeira Costeira mostra a vitrine de troféus do clube."],
+ ["GR_0092","Flâmulas trocadas com outros clubes, entre elas uma do Liverpool, da Inglaterra."],
+ ["GR_0083F","Carteira de identidade de atleta profissional guardada no acervo."],
+ ["GR_0130F","Maquete do Orlando Scarpelli em exposição no memorial."],
+ ["GR_0075","Lidiane mexe em fotografias antigas no arquivo histórico, onde fica o material que não está em exposição."],
+ ["GR_0080","Entrada do arquivo histórico, ao lado de um banner da exposição de colecionadores de camisas do Figueirense."],
+ ["GR_0161F","Escadaria amarela entre os setores verdes da arquibancada, com o gramado ao fundo."],
+ ["GR_0153F","Funcionários retocam a pintura dos degraus da arquibancada."],
+ ["GR_0157","Com o estádio vazio, a equipe de manutenção trabalha nos degraus do setor coberto."],
+ ["GR_0249","Bolas de treino reunidas no gramado."],
+ ["GR_0252","Caixa térmica e engradados de garrafas nos bastidores do estádio."],
+ ["GR_0190","O vestiário, com os armários numerados."],
+ ["GR_0188F","Chuteiras enfileiradas no chão do vestiário."],
+ ["GR_0238","Rô, fundadora da Torcida Elas, a primeira torcida feminina do Figueirense, ao lado da faixa da torcida."],
+ ["GR_0244","O brinco com o escudo do Figueirense que Rô usava no dia."]
+];
 const all=[];
 const fig=(p,i,cls)=>`<figure class="${cls}"><button type="button" data-i="${i}" aria-label="Ampliar foto"><img src="fotos/${p[0]}.jpg" alt="${p[1].replace(/"/g,'&quot;')}" loading="${i<2?'eager':'lazy'}"></button><figcaption>${p[1]}</figcaption></figure>`;
 const build=(id,list)=>{
@@ -223,7 +252,7 @@ const build=(id,list)=>{
   const [first,...rest]=list;
   document.getElementById(id).innerHTML=fig(first,start,'lead')+'<div class="grid">'+rest.map((p,k)=>fig(p,start+1+k,'')).join('')+'</div>';
 };
-build('g-factual',factual);build('g-documental',documental);
+build('g-factual',factual);build('g-documental',documental);build('g-grande',grande);
 
 const pick=["DSC_4831","DSC_5224","DSC_4687","DSC_5179","DSC_4637","DSC_5234","DSC_4714","DSC_5201"];
 document.getElementById('sheet').innerHTML='<div class="tag"><span>Folha de contato</span><b>2026</b></div>'+pick.map(n=>`<img src="fotos/${n}.jpg" alt="" loading="eager">`).join('');
