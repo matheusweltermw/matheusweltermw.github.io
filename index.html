@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matheus Welter, fotojornalismo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sóbrio, de agência fotográfica; as fotos falam, o texto informa.
+   IDEA: folha de contato e caderno de pauta de um laboratório de fotografia.
+   PICTURE: a foto de abertura de cada pauta, grande, de ponta a ponta.
+   COLOUR and TYPE: fundo de laboratório escuro, papel claro para texto, vermelho de luz de segurança como acento; Archivo + Source Serif 4.
+   LAYOUT: capa com nome e índice; cada pauta abre com título, texto e foto grande, depois grade de fotos com legenda. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f4f3ef,#111110);
+  --panel:light-dark(#ffffff,#1a1a18);
+  --ink:light-dark(#151514,#ecebe6);
+  --mute:light-dark(#5d5c57,#a3a29b);
+  --line:light-dark(#d9d7d0,#2e2e2b);
+  --red:light-dark(#c4261d,#ff4b3e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3,nav,.tag,.num,.credit,footer{font-family:Archivo,"Helvetica Neue",Arial,sans-serif}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+
+header.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top{padding:0 max(5vw,16px)}
+header.top .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding:12px 0}
+.brand{font-family:Archivo,sans-serif;font-weight:700;font-size:15px;text-decoration:none}
+.brand span{color:var(--red)}
+nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px}
+nav a{text-decoration:none;color:var(--mute);padding:10px 0}
+nav a:hover,nav a:focus-visible{color:var(--ink)}
+
+.cover{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,4vw,56px);align-items:end}
+.cover h1{font-size:clamp(36px,5.4vw,58px);line-height:1.04;margin:0 0 18px;font-weight:800;text-wrap:balance}
+.cover p{margin:0 0 10px;color:var(--mute);max-width:46ch}
+.cover .course{color:var(--ink);font-family:Archivo,sans-serif;font-weight:500;font-size:17px}
+.sheet{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:#0a0a09;padding:14px 10px;border-radius:2px}
+.sheet img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;filter:grayscale(.15)}
+.sheet .tag{grid-column:1/-1;color:#d6d4cc;font-size:12px;display:flex;justify-content:space-between;padding:2px 2px 4px}
+.sheet .tag b{color:#ff4b3e;font-weight:700}
+
+.index{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.index a{display:block;padding:18px 16px 20px;text-decoration:none;border-left:1px solid var(--line)}
+.index a:first-child{border-left:0;padding-left:0}
+.index .num{font-size:13px;color:var(--red);font-weight:700}
+.index h3{margin:4px 0 2px;font-size:20px;line-height:1.15}
+.index small{color:var(--mute);font-size:14px}
+
+section.pauta{border-top:1px solid var(--line)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(20px,4vw,56px);margin-bottom:28px}
+.head .num{font-size:13px;font-weight:700;color:var(--red);letter-spacing:0}
+.head h2{font-size:clamp(30px,4vw,44px);line-height:1.06;margin:6px 0 0;font-weight:800;text-wrap:balance}
+.head .kind{font-family:Archivo,sans-serif;font-size:15px;color:var(--mute);margin-top:10px}
+.head .text p{margin:0 0 12px;max-width:62ch}
+.head .text .meta{font-family:Archivo,sans-serif;font-size:14px;color:var(--mute)}
+
+figure{margin:0}
+figure button{all:unset;cursor:zoom-in;display:block;width:100%}
+figure button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+figure img{width:100%;height:auto;display:block;background:var(--panel)}
+figcaption{font-size:15px;line-height:1.5;margin-top:10px;max-width:70ch}
+.credit{display:block;font-size:12.5px;color:var(--mute);margin-top:4px}
+.lead{margin-bottom:clamp(28px,4vw,48px)}
+.lead figcaption{font-size:16.5px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.6vw,34px) clamp(14px,2vw,26px);align-items:start}
+.grid figure img{aspect-ratio:3/2;object-fit:cover}
+
+.soon{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(20px,4vw,56px);align-items:center}
+.frames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.frames div{aspect-ratio:3/2;border:1px dashed var(--line);display:grid;place-items:center;color:var(--mute);font-family:Archivo,sans-serif;font-size:13px}
+.soon p{color:var(--mute);margin:10px 0 0;max-width:50ch}
+
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+
+dialog{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh;color:#ecebe6}
+dialog::backdrop{background:rgba(8,8,7,.94)}
+.lb{display:grid;grid-template-rows:minmax(0,1fr) auto;height:100%;padding:16px max(3vw,12px)}
+.lb img{max-width:100%;max-height:100%;margin:auto;object-fit:contain;align-self:center;justify-self:center}
+.lb .bar{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;padding-top:12px}
+.lb p{margin:0;font-size:15px;max-width:80ch}
+.lb .ctrl{display:flex;gap:8px;flex:none}
+.lb button{font:600 14px Archivo,sans-serif;color:#ecebe6;background:#242422;border:1px solid #3a3a37;border-radius:2px;min-width:44px;min-height:44px;padding:0 14px;cursor:pointer}
+.lb button:focus-visible{outline:3px solid #ff4b3e}
+
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.index{grid-template-columns:repeat(2,minmax(0,1fr))}.index a:nth-child(3){border-left:0;padding-left:0}.index a:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:700px){.cover,.head,.soon{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.grid{grid-template-columns:minmax(0,1fr)}.sheet{grid-template-columns:repeat(3,minmax(0,1fr))}.sheet img:nth-of-type(n+7){display:none}.lb .bar{flex-direction:column}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#inicio">Matheus Welter <span>/</span> fotojornalismo</a>
+  <nav aria-label="Pautas">
+    <a href="#factual">Factual</a><a href="#documental">Documental</a><a href="#perfil">Perfil</a><a href="#grande-reportagem">Grande reportagem</a>
+  </nav>
+</div></header>
+
+<main>
+<section class="band" id="inicio"><div class="wrap">
+  <div class="cover">
+    <div>
+      <h1>Matheus Almeida Welter</h1>
+      <p class="course">Estudos Avançados em Fotojornalismo I</p>
+      <p>Portfólio da disciplina do curso de Jornalismo da UFSC. Quatro pautas: factual, documental, perfil e grande reportagem.</p>
+    </div>
+    <div class="sheet" id="sheet" aria-hidden="true"></div>
+  </div>
+</div></section>
+
+<div class="band" style="padding-top:0"><div class="wrap">
+  <div class="index">
+    <a href="#factual"><span class="num">01</span><h3>Factual</h3><small>Caravana de Guilherme Cortez na UFSC</small></a>
+    <a href="#documental"><span class="num">02</span><h3>Documental</h3><small>A UFSC depois que escurece</small></a>
+    <a href="#perfil"><span class="num">03</span><h3>Perfil</h3><small>Em breve</small></a>
+    <a href="#grande-reportagem"><span class="num">04</span><h3>Grande reportagem</h3><small>Em breve</small></a>
+  </div>
+</div></div>
+
+<section class="pauta band" id="factual"><div class="wrap">
+  <div class="head">
+    <div>
+      <span class="num">01 · Factual</span>
+      <h2>Na UFSC, Guilherme Cortez faz campanha pela virada de Lula</h2>
+      <p class="kind">Praça da Cidadania, campus Trindade, Florianópolis</p>
+    </div>
+    <div class="text">
+      <p>O deputado federal eleito Guilherme Cortez (PSOL-SP) trouxe a "Caravana para Fazer Acontecer" à Praça da Cidadania, no campus Trindade da UFSC, entre o primeiro e o segundo turno da eleição presidencial de 2026. Cortez veio a Florianópolis pedir votos para Lula (PT), que tinha terminado o primeiro turno atrás de Flávio Bolsonaro (PL). Dividiu o microfone com a deputada estadual Carolline Sardá (PSOL-SC), o deputado estadual Marquito (PSOL-SC) e Giovana Mondardo (PCdoB), também eleita deputada federal, por Santa Catarina.</p>
+      <p>O ato foi à noite. Na plateia, adesivos com o número 13 e mãos fazendo o "L". Em 25 de outubro, Lula venceu o segundo turno com 51,75% dos votos válidos.</p>
+      <p class="meta">10 fotos · Clique numa foto para ampliar</p>
+    </div>
+  </div>
+  <div id="g-factual"></div>
+</div></section>
+
+<section class="pauta band" id="documental"><div class="wrap">
+  <div class="head">
+    <div>
+      <span class="num">02 · Documental</span>
+      <h2>A UFSC depois que escurece</h2>
+      <p class="kind">Campus Trindade e Biblioteca Universitária, 15 de setembro de 2026</p>
+    </div>
+    <div class="text">
+      <p>O campus Trindade não esvazia quando o sol se põe. As aulas do período noturno seguem nos prédios de tijolo à vista, e a Biblioteca Universitária (BU) continua com mesas ocupadas por estudantes de notebook aberto e fone no ouvido.</p>
+      <p>Do lado de fora, quem atravessa o campus a pé depende da luz dos postes. As fotos acompanham uma noite de terça-feira, do trânsito do começo da noite às mesas da BU.</p>
+      <p class="meta">10 fotos · Clique numa foto para ampliar</p>
+    </div>
+  </div>
+  <div id="g-documental"></div>
+</div></section>
+
+<section class="pauta band" id="perfil"><div class="wrap">
+  <div class="soon">
+    <div><span class="num" style="font:700 13px Archivo,sans-serif;color:var(--red)">03 · Perfil</span><h2 style="font:800 clamp(30px,4vw,44px)/1.06 Archivo,sans-serif;margin:6px 0 0">Em breve</h2><p>Ensaio de perfil em produção.</p></div>
+    <div class="frames" aria-hidden="true"><div>1</div><div>2</div><div>3</div></div>
+  </div>
+</div></section>
+
+<section class="pauta band" id="grande-reportagem"><div class="wrap">
+  <div class="soon">
+    <div><span class="num" style="font:700 13px Archivo,sans-serif;color:var(--red)">04 · Grande reportagem</span><h2 style="font:800 clamp(30px,4vw,44px)/1.06 Archivo,sans-serif;margin:6px 0 0">Em breve</h2><p>Grande reportagem em produção.</p></div>
+    <div class="frames" aria-hidden="true"><div>1</div><div>2</div><div>3</div></div>
+  </div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <span>Matheus Almeida Welter · Jornalismo, UFSC</span>
+  <span>Estudos Avançados em Fotojornalismo I · Todas as fotos: Matheus Welter</span>
+</div></footer>
+
+<dialog id="lb" aria-label="Foto ampliada">
+  <div class="lb">
+    <img id="lb-img" alt="">
+    <div class="bar">
+      <p id="lb-cap"></p>
+      <div class="ctrl"><button id="lb-prev" aria-label="Foto anterior">←</button><button id="lb-next" aria-label="Próxima foto">→</button><button id="lb-close">Fechar</button></div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+{
+const factual=[
+ ["DSC_4831","Guilherme Cortez (PSOL-SP), de camisa branca e gravata, discursa na Praça da Cidadania ao lado de Marquito (PSOL-SC) e de Giovana Mondardo (PCdoB). Ao fundo, faixa com o nome de Lula."],
+ ["DSC_4846","Cortez ergue o celular na direção do público enquanto fala ao microfone."],
+ ["DSC_4687","Giovana Mondardo (PCdoB), eleita deputada federal por Santa Catarina, fala à plateia. Em primeiro plano, uma mão faz o \"L\"."],
+ ["DSC_4756","A deputada estadual Carolline Sardá (PSOL-SC) discursa com o adesivo do 13 na camisa."],
+ ["DSC_4714","O deputado estadual Marquito (PSOL-SC) fala ao microfone. Atrás dele, estudantes filmam o discurso com o celular."],
+ ["DSC_4689","Cortez, com o adesivo de Lula na camisa, e Marquito acompanham as falas."],
+ ["DSC_4637","Cartaz com a frase \"Lugar de fascista não é no Congresso\" erguido no meio do público."],
+ ["DSC_4797","Plateia faz o \"L\" durante os discursos."],
+ ["DSC_4623","O vereador de Florianópolis Camasão (PSOL-SC) posa com uma apoiadora fazendo o \"L\"."],
+ ["IMG_1162","Uma participante canta ao microfone, vista entre as cabeças do público."]
+];
+const documental=[
+ ["DSC_5144","Lanternas de carros no trânsito do começo da noite, no entorno do campus."],
+ ["DSC_5137","Caminho arborizado do campus fotografado com a câmera em movimento. Os postes deixam rastros de luz amarela."],
+ ["DSC_5234","Um pedestre caminha sozinho por uma passarela iluminada do campus."],
+ ["DSC_5179","Placa \"Silêncio, estamos em aula\" no corredor de um prédio de tijolo à vista."],
+ ["DSC_5166","Corredor de um prédio de aulas: um estudante fotografa enquanto outro trabalha no notebook."],
+ ["DSC_5221","Estudante de mochila atravessa o saguão de um prédio do campus."],
+ ["DSC_5216","Balcão de atendimento e empréstimo da BU, aberto no período noturno."],
+ ["DSC_5224","Mesas de estudo da BU ocupadas entre as estantes."],
+ ["DSC_5201","Estudantes com notebooks no salão de estudos da BU."],
+ ["DSC_5202","Um estudante lê na seção de referência da BU, visto entre duas estantes."]
+];
+const all=[];
+const fig=(p,i,cls)=>`<figure class="${cls}"><button type="button" data-i="${i}" aria-label="Ampliar foto"><img src="fotos/${p[0]}.jpg" alt="${p[1].replace(/"/g,'&quot;')}" loading="${i<2?'eager':'lazy'}"></button><figcaption>${p[1]}<span class="credit">Foto: Matheus Welter</span></figcaption></figure>`;
+const build=(id,list)=>{
+  const start=all.length;list.forEach(p=>all.push(p));
+  const [first,...rest]=list;
+  document.getElementById(id).innerHTML=fig(first,start,'lead')+'<div class="grid">'+rest.map((p,k)=>fig(p,start+1+k,'')).join('')+'</div>';
+};
+build('g-factual',factual);build('g-documental',documental);
+
+const pick=["DSC_4831","DSC_5224","DSC_4687","DSC_5179","DSC_4637","DSC_5234","DSC_4714","DSC_5201"];
+document.getElementById('sheet').innerHTML='<div class="tag"><span>Folha de contato</span><b>2026</b></div>'+pick.map(n=>`<img src="fotos/${n}.jpg" alt="" loading="eager">`).join('');
+
+const lb=document.getElementById('lb'),im=document.getElementById('lb-img'),cap=document.getElementById('lb-cap');
+let cur=0;
+const show=i=>{cur=(i+all.length)%all.length;im.src=`fotos/${all[cur][0]}.jpg`;im.alt=all[cur][1];cap.textContent=all[cur][1]+' Foto: Matheus Welter.';};
+document.addEventListener('click',e=>{const b=e.target.closest('figure button');if(!b)return;show(+b.dataset.i);try{lb.showModal()}catch(err){lb.setAttribute('open','')}});
+document.getElementById('lb-prev').onclick=()=>show(cur-1);
+document.getElementById('lb-next').onclick=()=>show(cur+1);
+document.getElementById('lb-close').onclick=()=>lb.close();
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('lb'))lb.close()});
+document.addEventListener('keydown',e=>{if(!lb.open)return;if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+}
+</script>
+</body>
+</html>
