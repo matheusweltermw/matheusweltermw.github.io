@@ -3,234 +3,160 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Matheus Welter, fotojornalismo</title>
+<title>Matheus Welter · Fotojornalismo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,700;0,800;1,400&display=swap" rel="stylesheet">
 <style>
-/* VOICE: sóbrio, de agência fotográfica; as fotos falam, o texto informa.
-   IDEA: folha de contato e caderno de pauta de um laboratório de fotografia.
-   PICTURE: a foto de abertura de cada pauta, grande, de ponta a ponta.
-   COLOUR and TYPE: fundo de laboratório escuro, papel claro para texto, vermelho de luz de segurança como acento; Archivo + Source Serif 4.
-   LAYOUT: capa com nome e índice; cada pauta abre com título, texto e foto grande, depois grade de fotos com legenda. */
-:root{color-scheme:light dark;
-  --bg:light-dark(#f4f3ef,#111110);
-  --panel:light-dark(#ffffff,#1a1a18);
-  --ink:light-dark(#151514,#ecebe6);
-  --mute:light-dark(#5d5c57,#a3a29b);
-  --line:light-dark(#d9d7d0,#2e2e2b);
-  --red:light-dark(#c4261d,#ff4b3e)}
+:root{color-scheme:light dark;--bg:light-dark(#fafaf8,#0b0b0a);--ink:light-dark(#111110,#f1f0ec);--mute:light-dark(#6d6c68,#8f8e88);--line:light-dark(#e3e2dd,#262624);--pad:max(4vw,18px)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
-a{color:inherit}
-h1,h2,h3,nav,.tag,.num,.credit,footer{font-family:Archivo,"Helvetica Neue",Arial,sans-serif}
-.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 "Schibsted Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%;height:auto}
 
-header.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-header.top{padding:0 max(5vw,16px)}
-header.top .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding:12px 0}
-.brand{font-family:Archivo,sans-serif;font-weight:700;font-size:15px;text-decoration:none}
-.brand span{color:var(--red)}
-nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px}
-nav a{text-decoration:none;color:var(--mute);padding:10px 0}
-nav a:hover,nav a:focus-visible{color:var(--ink)}
+.bar{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px 28px;flex-wrap:wrap;padding:14px var(--pad);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);font-size:14px}
+.bar b{font-weight:700;white-space:nowrap}
+.bar nav{display:flex;gap:4px 22px;flex-wrap:wrap}
+.bar nav a{color:var(--mute);padding:6px 0}
+.bar nav a:hover,.bar nav a:focus-visible{color:var(--ink)}
 
-.cover{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,4vw,56px);align-items:end}
-.cover h1{font-size:clamp(36px,5.4vw,58px);line-height:1.04;margin:0 0 18px;font-weight:800;text-wrap:balance}
-.cover p{margin:0 0 10px;color:var(--mute);max-width:46ch}
-.cover .credit-all{font-family:Archivo,sans-serif;font-size:14px;color:var(--mute);margin-bottom:16px}
-.cover .course{color:var(--ink);font-family:Archivo,sans-serif;font-weight:500;font-size:17px}
-.sheet{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:#0a0a09;padding:14px 10px;border-radius:2px}
-.sheet img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;filter:grayscale(.15)}
-.sheet .tag{grid-column:1/-1;color:#d6d4cc;font-size:12px;display:flex;justify-content:space-between;padding:2px 2px 4px}
-.sheet .tag b{color:#ff4b3e;font-weight:700}
+.hero{padding:clamp(48px,9vw,120px) var(--pad) clamp(40px,6vw,72px)}
+.hero h1{margin:0;font-weight:800;font-size:clamp(54px,11.5vw,172px);line-height:.88;letter-spacing:-.045em}
+.hero .about{display:flex;flex-wrap:wrap;gap:6px 36px;margin-top:clamp(24px,3vw,40px);font-size:15px;color:var(--mute)}
+.hero .about span:first-child{color:var(--ink)}
 
-.index{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.index a{display:block;padding:18px 16px 20px;text-decoration:none;border-left:1px solid var(--line)}
-.index a:first-child{border-left:0;padding-left:0}
-.index .num{font-size:13px;color:var(--red);font-weight:700}
-.index h3{margin:4px 0 2px;font-size:20px;line-height:1.15}
-.index small{color:var(--mute);font-size:14px}
+.toc{border-top:1px solid var(--ink);margin:0 var(--pad)}
+.toc a{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr) 120px;gap:20px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.toc .k{font-size:14px;color:var(--mute)}
+.toc .t{font-size:clamp(20px,2.4vw,30px);font-weight:500;letter-spacing:-.015em;line-height:1.15}
+.toc img{width:120px;height:72px;object-fit:cover;filter:grayscale(1);transition:filter .3s}
+.toc a:hover img,.toc a:focus-visible img{filter:none}
 
-section.pauta{border-top:1px solid var(--line)}
-.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(20px,4vw,56px);margin-bottom:28px}
-.head .num{font-size:13px;font-weight:700;color:var(--red);letter-spacing:0}
-.head h2{font-size:clamp(30px,4vw,44px);line-height:1.06;margin:6px 0 0;font-weight:800;text-wrap:balance}
-.head .kind{font-family:Archivo,sans-serif;font-size:15px;color:var(--mute);margin-top:10px}
-.head .text p{margin:0 0 12px;max-width:62ch}
-.head .text .meta{font-family:Archivo,sans-serif;font-size:14px;color:var(--mute)}
+.pauta{padding:clamp(72px,10vw,140px) var(--pad) 0}
+.ph{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px clamp(24px,5vw,80px);margin-bottom:clamp(36px,5vw,64px)}
+.ph .k{font-size:14px;color:var(--mute);margin:0 0 14px}
+.ph h2{margin:0;font-weight:700;font-size:clamp(34px,5vw,68px);line-height:1;letter-spacing:-.035em;text-wrap:balance}
+.ph .where{margin:16px 0 0;font-size:15px;color:var(--mute)}
+.ph .txt{align-self:end}
+.ph .txt p{margin:0 0 14px;max-width:58ch}
 
-figure{margin:0}
-figure button{all:unset;cursor:zoom-in;display:block;width:100%}
-figure button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-figure img{width:100%;height:auto;display:block;background:var(--panel)}
-figcaption{font-size:15px;line-height:1.5;margin-top:10px;max-width:70ch}
-.credit{display:block;font-size:12.5px;color:var(--mute);margin-top:4px}
-.sub{font:700 22px/1.2 Archivo,sans-serif;margin:clamp(28px,4vw,48px) 0 18px}
-.lead{margin-bottom:clamp(28px,4vw,48px)}
-.lead img{max-height:78vh;width:auto;max-width:100%;margin:0 auto}
-.lead figcaption{font-size:16.5px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.6vw,34px) clamp(14px,2vw,26px);align-items:start}
-.grid figure img{aspect-ratio:3/2;object-fit:cover}
-
-.soon{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(20px,4vw,56px);align-items:center}
-.frames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.frames div{aspect-ratio:3/2;border:1px dashed var(--line);display:grid;place-items:center;color:var(--mute);font-family:Archivo,sans-serif;font-size:13px}
-.soon p{color:var(--mute);margin:10px 0 0;max-width:50ch}
-
-footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
-
-dialog{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh;color:#ecebe6}
-dialog::backdrop{background:rgba(8,8,7,.94)}
-.lb{display:grid;grid-template-rows:minmax(0,1fr) auto;height:100%;padding:16px max(3vw,12px)}
-.lb img{max-width:100%;max-height:100%;margin:auto;object-fit:contain;align-self:center;justify-self:center}
-.lb .bar{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;padding-top:12px}
-.lb p{margin:0;font-size:15px;max-width:80ch}
-.lb .ctrl{display:flex;gap:8px;flex:none}
-.lb button{font:600 14px Archivo,sans-serif;color:#ecebe6;background:#242422;border:1px solid #3a3a37;border-radius:2px;min-width:44px;min-height:44px;padding:0 14px;cursor:pointer}
-.lb button:focus-visible{outline:3px solid #ff4b3e}
-
+.gal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(40px,5vw,72px) clamp(14px,2vw,28px);align-items:start}
+.gal figure{margin:0;grid-column:span 6}
+.gal figure.w{grid-column:1/-1;justify-self:center;width:fit-content;max-width:100%}
+.gal figure.w img{max-height:88vh;width:auto}
+.gal figure.w figcaption{max-width:62ch}
+.gal figure:nth-child(5n+3){margin-top:clamp(0px,8vw,120px)}
+.gal button{all:unset;cursor:zoom-in;display:block;width:100%}
+.gal button:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+figcaption{margin-top:10px;font-size:14px;line-height:1.45;color:var(--mute)}
+.subh{grid-column:1/-1;margin:clamp(24px,4vw,48px) 0 -8px;font-size:15px;font-weight:500;border-top:1px solid var(--line);padding-top:14px}
 
 /* scrollytelling */
-.story{margin:0 calc(-1 * max(5vw,16px))}
+.story{margin:0 calc(-1 * var(--pad))}
 .step{position:relative;height:175vh}
-.frame{position:sticky;top:0;height:100vh;margin:0;overflow:hidden;background:#0c0c0b;display:flex;align-items:center;justify-content:center;padding:72px 0 0}
-.frame .bg{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(28px) brightness(.45);transform:scale(1.05)}
-.frame button{position:relative;cursor:zoom-in;display:block;max-width:100%;max-height:100%}
-.frame img{display:block;max-width:100vw;max-height:calc(100vh - 72px);width:auto;height:auto;margin:0 auto;opacity:.25;transform:scale(1.04);transition:opacity .9s ease,transform 1.4s ease}
+.frame{position:sticky;top:0;height:100vh;margin:0;overflow:hidden;background:#0b0b0a;display:flex;align-items:center;justify-content:center}
+.frame .bg{position:absolute;inset:-60px;background-size:cover;background-position:center;filter:blur(40px) brightness(.35)}
+.frame button{all:unset;position:relative;cursor:zoom-in;display:block}
+.frame img{max-width:100vw;max-height:100vh;width:auto;height:auto;opacity:.2;transform:scale(1.03);transition:opacity 1s ease,transform 1.6s ease}
 .step.on .frame img{opacity:1;transform:none}
-.cap{position:absolute;left:max(5vw,16px);bottom:18vh;max-width:430px;z-index:2;background:rgba(14,14,13,.86);color:#ecebe6;padding:16px 20px 18px;border-left:3px solid #ff4b3e;backdrop-filter:blur(6px);opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.cap{position:absolute;left:var(--pad);right:var(--pad);bottom:16vh;z-index:2;color:#f4f3ef;max-width:46ch;opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease;text-shadow:0 1px 18px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.6)}
 .step.on .cap{opacity:1;transform:none}
-.cap p{margin:6px 0 0;font-size:16.5px;line-height:1.5}
-.cap .count{font:700 12.5px Archivo,sans-serif;color:#ff4b3e}
-.sub{position:relative;z-index:3}
-@media(max-width:700px){.step{height:150vh}.frame{padding-top:96px}.frame img{max-height:calc(100vh - 96px)}.cap{left:12px;right:12px;bottom:8vh;max-width:none}}
-@media (prefers-reduced-motion:reduce){.frame img,.cap{transition:none;opacity:1;transform:none}}
-@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.index{grid-template-columns:repeat(2,minmax(0,1fr))}.index a:nth-child(3){border-left:0;padding-left:0}.index a:nth-child(n+3){border-top:1px solid var(--line)}}
-@media(max-width:700px){.cover,.head,.soon{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:520px){.grid{grid-template-columns:minmax(0,1fr)}.sheet{grid-template-columns:repeat(3,minmax(0,1fr))}.sheet img:nth-of-type(n+7){display:none}.lb .bar{flex-direction:column}}
+.cap .n{font-size:13px;opacity:.75}
+.cap p{margin:6px 0 0;font-size:clamp(17px,1.6vw,21px);line-height:1.4;font-weight:500}
+
+footer{margin-top:clamp(80px,10vw,140px);padding:28px var(--pad) 40px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:14px;color:var(--mute)}
+
+dialog{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh;color:#f1f0ec}
+dialog::backdrop{background:rgba(6,6,5,.96)}
+.lb{display:grid;grid-template-rows:minmax(0,1fr) auto;height:100%;padding:16px var(--pad)}
+.lb img{max-width:100%;max-height:100%;margin:auto;object-fit:contain;align-self:center;justify-self:center}
+.lb .row{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;padding-top:14px;font-size:15px}
+.lb p{margin:0;max-width:80ch;color:#cfcec8}
+.lb .ctl{display:flex;gap:6px;flex:none}
+.lb button{font:500 14px "Schibsted Grotesk",sans-serif;color:#f1f0ec;background:none;border:1px solid #3a3a37;border-radius:999px;min-width:44px;min-height:44px;padding:0 16px;cursor:pointer}
+.lb button:hover{background:#1d1d1b}
+.lb button:focus-visible{outline:2px solid #f1f0ec}
+
+@media(max-width:800px){.ph{grid-template-columns:minmax(0,1fr)}.toc a{grid-template-columns:minmax(0,1fr) 96px}.toc .k{grid-column:1/-1;margin-bottom:-12px}.toc img{width:96px;height:60px}}
+@media(max-width:600px){.bar{flex-wrap:nowrap}.bar nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:16px}.bar nav a{flex:none}.gal figure,.gal figure.w{grid-column:1/-1;justify-self:center;width:fit-content;max-width:100%}.gal figure:nth-child(5n+3){margin-top:0}.step{height:150vh}.cap{bottom:8vh}.lb .row{flex-direction:column}}
+@media (prefers-reduced-motion:reduce){.frame img,.cap,.toc img{transition:none;opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap">
-  <a class="brand" href="#inicio">Matheus Welter <span>/</span> fotojornalismo</a>
-  <nav aria-label="Pautas">
-    <a href="#factual">Factual</a><a href="#documental">Documental</a><a href="#perfil">Perfil</a><a href="#grande-reportagem">Grande reportagem</a>
-  </nav>
-</div></header>
+<header class="bar"><a href="#topo"><b>Matheus Welter</b></a>
+<nav aria-label="Pautas"><a href="#factual">Factual</a><a href="#documental">Documental</a><a href="#perfil">Perfil</a><a href="#grande-reportagem">Grande reportagem</a></nav></header>
 
-<main>
-<section class="band" id="inicio"><div class="wrap">
-  <div class="cover">
-    <div>
-      <h1>Matheus Almeida Welter</h1>
-      <p class="course">Estudos Avançados em Fotojornalismo I</p>
-      <p class="credit-all">Todas as fotos: Matheus Welter</p>
-      <p>Portfólio da disciplina do curso de Jornalismo da UFSC. Quatro pautas: factual, documental, perfil e grande reportagem.</p>
-    </div>
-    <div class="sheet" id="sheet" aria-hidden="true"></div>
-  </div>
-</div></section>
+<main id="topo">
+<section class="hero">
+  <h1>Matheus<br>Welter</h1>
+  <div class="about"><span>Estudos Avançados em Fotojornalismo I</span><span>Jornalismo, UFSC</span><span>Todas as fotos: Matheus Welter</span></div>
+</section>
 
-<div class="band" style="padding-top:0"><div class="wrap">
-  <div class="index">
-    <a href="#factual"><span class="num">01</span><h3>Factual</h3><small>Caravana de Guilherme Cortez na UFSC</small></a>
-    <a href="#documental"><span class="num">02</span><h3>Documental</h3><small>A UFSC depois que escurece</small></a>
-    <a href="#perfil"><span class="num">03</span><h3>Perfil</h3><small>Colegas de lente e os meninos do grau</small></a>
-    <a href="#grande-reportagem"><span class="num">04</span><h3>Grande reportagem</h3><small>A memória do Figueirense no Scarpelli</small></a>
-  </div>
-</div></div>
+<nav class="toc" aria-label="Índice">
+  <a href="#factual"><span class="k">Factual</span><span class="t">Na UFSC, Guilherme Cortez faz campanha pela virada de Lula</span><img src="fotos/DSC_4831.jpg" alt=""></a>
+  <a href="#documental"><span class="k">Documental</span><span class="t">A UFSC depois que escurece</span><img src="fotos/DSC_5224.jpg" alt=""></a>
+  <a href="#perfil"><span class="k">Perfil</span><span class="t">Colegas de lente e os meninos do grau</span><img src="fotos/DSC_4725.jpg" alt=""></a>
+  <a href="#grande-reportagem"><span class="k">Grande reportagem</span><span class="t">A memória do Figueirense guardada no Scarpelli</span><img src="fotos/GR_0099.jpg" alt=""></a>
+</nav>
 
-<section class="pauta band" id="factual"><div class="wrap">
-  <div class="head">
-    <div>
-      <span class="num">01 · Factual</span>
-      <h2>Na UFSC, Guilherme Cortez faz campanha pela virada de Lula</h2>
-      <p class="kind">Praça da Cidadania, campus Trindade, Florianópolis</p>
-    </div>
-    <div class="text">
-      <p>O deputado federal eleito Guilherme Cortez (PSOL-SP) trouxe a "Caravana para Fazer Acontecer" à Praça da Cidadania, no campus Trindade da UFSC, entre o primeiro e o segundo turno da eleição presidencial de 2026. Cortez veio a Florianópolis pedir votos para Lula (PT), que tinha terminado o primeiro turno atrás de Flávio Bolsonaro (PL). Dividiu o microfone com a deputada estadual Carolline Sardá (PSOL-SC), o deputado estadual Marquito (PSOL-SC) e Giovana Mondardo (PCdoB), também eleita deputada federal, por Santa Catarina.</p>
-      <p>O ato foi à noite. Na plateia, adesivos com o número 13 e mãos fazendo o "L". Em 25 de outubro, Lula venceu o segundo turno com 51,75% dos votos válidos.</p>
-      <p class="meta">10 fotos · Clique numa foto para ampliar</p>
+<section class="pauta" id="factual">
+  <div class="ph">
+    <div><p class="k">Factual</p><h2>Na UFSC, Guilherme Cortez faz campanha pela virada de Lula</h2><p class="where">Praça da Cidadania, campus Trindade, Florianópolis</p></div>
+    <div class="txt">
+      <p>O deputado federal eleito Guilherme Cortez (PSOL-SP) trouxe a "Caravana para Fazer Acontecer" à Praça da Cidadania, no campus Trindade da UFSC, entre o primeiro e o segundo turno da eleição presidencial de 2026. Veio pedir votos para Lula (PT), que tinha terminado o primeiro turno atrás de Flávio Bolsonaro (PL), e dividiu o microfone com a deputada estadual Carolline Sardá (PSOL-SC), o deputado estadual Marquito (PSOL-SC) e Giovana Mondardo (PCdoB), também eleita deputada federal, por Santa Catarina.</p>
+      <p>O ato foi à noite. Em 25 de outubro, Lula venceu o segundo turno com 51,75% dos votos válidos.</p>
     </div>
   </div>
-  <div id="g-factual"></div>
-</div></section>
+  <div class="gal" id="g-factual"></div>
+</section>
 
-<section class="pauta band" id="documental"><div class="wrap">
-  <div class="head">
-    <div>
-      <span class="num">02 · Documental</span>
-      <h2>A UFSC depois que escurece</h2>
-      <p class="kind">Campus Trindade e Biblioteca Universitária, 15 de setembro de 2026</p>
-    </div>
-    <div class="text">
-      <p>O campus Trindade não esvazia quando o sol se põe. As aulas do período noturno seguem nos prédios de tijolo à vista, e a Biblioteca Universitária (BU) continua com mesas ocupadas por estudantes de notebook aberto e fone no ouvido.</p>
-      <p>Do lado de fora, quem atravessa o campus a pé depende da luz dos postes. As fotos acompanham uma noite de terça-feira, do trânsito do começo da noite às mesas da BU.</p>
-      <p class="meta">10 fotos · Clique numa foto para ampliar</p>
+<section class="pauta" id="documental">
+  <div class="ph">
+    <div><p class="k">Documental</p><h2>A UFSC depois que escurece</h2><p class="where">Campus Trindade e Biblioteca Universitária, 15 de setembro de 2026</p></div>
+    <div class="txt">
+      <p>Numa terça-feira à noite, o campus Trindade ainda tem aula nos prédios de tijolo à vista, e a Biblioteca Universitária (BU) segue com mesas ocupadas por estudantes de notebook aberto. Do lado de fora, quem atravessa o campus a pé depende da luz dos postes.</p>
     </div>
   </div>
-  <div id="g-documental"></div>
-</div></section>
+  <div class="gal" id="g-documental"></div>
+</section>
 
-<section class="pauta band" id="perfil"><div class="wrap">
-  <div class="head">
-    <div>
-      <span class="num">03 · Perfil</span>
-      <h2>Duas formas de olhar para alguém</h2>
-      <p class="kind">Campus Trindade da UFSC, noite de 20 de outubro de 2026</p>
-    </div>
-    <div class="text">
-      <p>Os dois ensaios saíram de um exercício de perfil feito à noite, durante uma saída da turma pelo campus. O primeiro olha para quem estava do outro lado da câmera: colegas da disciplina fotografando, rindo e olhando o celular.</p>
-      <p>O segundo acompanha um grupo de meninos que empinava bicicleta na Rua Engenheiro Agrônomo Andrei Cristian Ferreira, dentro da UFSC, em frente ao Centro de Eventos, num trecho fechado com cones. As fotos tentam mostrar o grupo pelo que ele faz: as manobras, as pausas entre uma volta e outra, a conversa na beira da rua. Os meninos não são identificados.</p>
-      <p class="meta">10 fotos em dois ensaios · Clique numa foto para ampliar</p>
+<section class="pauta" id="perfil">
+  <div class="ph">
+    <div><p class="k">Perfil</p><h2>Colegas de lente e os meninos do grau</h2><p class="where">Campus Trindade da UFSC, noite de 20 de outubro de 2026</p></div>
+    <div class="txt">
+      <p>Dois ensaios feitos na mesma noite, num exercício da disciplina. O primeiro é sobre colegas de turma que também estavam fotografando. O segundo acompanha meninos que empinavam bicicleta na Rua Engenheiro Agrônomo Andrei Cristian Ferreira, em frente ao Centro de Eventos da UFSC, num trecho fechado com cones. Os meninos não são identificados.</p>
     </div>
   </div>
-  <h3 class="sub">Colegas de lente</h3>
-  <div id="g-perfil1"></div>
-  <h3 class="sub">Os meninos do grau</h3>
-  <div id="g-perfil2"></div>
-</div></section>
+  <div class="gal" id="g-perfil"></div>
+</section>
 
-<section class="pauta band" id="grande-reportagem"><div class="wrap">
-  <div class="head">
-    <div>
-      <span class="num">04 · Grande reportagem</span>
-      <h2>A memória do Figueirense guardada no Scarpelli</h2>
-      <p class="kind">Memorial do Figueirense, Estádio Orlando Scarpelli, Estreito, Florianópolis</p>
-    </div>
-    <div class="text">
-      <p>O Memorial do Figueirense fica dentro do Estádio Orlando Scarpelli, no Estreito. Foi inaugurado em 12 de junho de 2001, no aniversário de 80 anos do clube, e reúne troféus, camisas, flâmulas, fotografias e documentos de mais de um século de história. Quem cuida do acervo é a historiadora Lidiane Teixeira Costeira.</p>
-      <p>A visita passou pelas salas do memorial e pelo arquivo histórico, onde ficam as fotos e os papéis que não estão em exposição, e seguiu pelo estádio num dia sem jogo: arquibancadas vazias, funcionários trocando a cor dos degraus de amarelo para cinza, o vestiário arrumado. Na arquibancada estava Rô, fundadora da Torcida Elas, a primeira torcida feminina do Figueirense.</p>
-      <p class="meta">17 imagens. Parte delas são frames de vídeo · Clique numa foto para ampliar</p>
+<section class="pauta" id="grande-reportagem">
+  <div class="ph">
+    <div><p class="k">Grande reportagem</p><h2>A memória do Figueirense guardada no Scarpelli</h2><p class="where">Memorial do Figueirense, Estádio Orlando Scarpelli, Estreito, Florianópolis</p></div>
+    <div class="txt">
+      <p>O Memorial do Figueirense fica dentro do Estádio Orlando Scarpelli, no Estreito. Foi inaugurado em 12 de junho de 2001, no aniversário de 80 anos do clube, e guarda troféus, camisas, flâmulas, fotografias e documentos de mais de um século de história. Quem cuida do acervo é a historiadora Lidiane Teixeira Costeira.</p>
+      <p>A visita passou pelas salas do memorial e pelo arquivo histórico, onde fica o que não está em exposição, e depois seguiu pelo estádio num dia sem jogo, quando a manutenção trocava a cor dos degraus da arquibancada de amarelo para cinza. Na arquibancada estava Rô, fundadora da Torcida Elas, a primeira torcida feminina do Figueirense. Parte das imagens são frames de vídeo.</p>
     </div>
   </div>
   <div id="g-grande"></div>
-</div></section>
+</section>
 </main>
 
-<footer class="band"><div class="wrap">
-  <span>Matheus Almeida Welter · Jornalismo, UFSC</span>
-  <span>Estudos Avançados em Fotojornalismo I</span>
-</div></footer>
+<footer><span>Matheus Almeida Welter</span><span>Estudos Avançados em Fotojornalismo I · Jornalismo UFSC · 2026</span></footer>
 
 <dialog id="lb" aria-label="Foto ampliada">
-  <div class="lb">
-    <img id="lb-img" alt="">
-    <div class="bar">
-      <p id="lb-cap"></p>
-      <div class="ctrl"><button id="lb-prev" aria-label="Foto anterior">←</button><button id="lb-next" aria-label="Próxima foto">→</button><button id="lb-close">Fechar</button></div>
-    </div>
+  <div class="lb"><img id="lb-img" alt="">
+    <div class="row"><p id="lb-cap"></p><div class="ctl"><button id="lb-prev" aria-label="Foto anterior">←</button><button id="lb-next" aria-label="Próxima foto">→</button><button id="lb-close">Fechar</button></div></div>
   </div>
 </dialog>
 
 <script>
 {
+const D={"GR_0249": [1280, 720], "GR_0083F": [1800, 1350], "DSC_4637": [1800, 1196], "DSC_4718": [1800, 1196], "DSC_5144": [1800, 900], "DSC_4741": [1800, 1196], "DSC_5234": [1800, 1196], "GR_0157": [1280, 720], "GR_0099": [1280, 720], "DSC_5137": [1800, 1196], "DSC_4846": [1800, 1196], "DSC_4735": [1800, 1196], "DSC_4740": [1800, 1196], "GR_0188F": [1800, 1013], "GR_0264": [1280, 720], "GR_0130F": [1800, 1350], "GR_0080": [1280, 720], "DSC_5201": [1800, 1196], "DSC_4831": [1800, 1196], "DSC_4687": [1800, 1196], "DSC_4756": [1800, 1196], "DSC_5221": [1800, 1196], "DSC_5202": [1800, 1196], "GR_0038": [1280, 720], "DSC_4689": [1800, 1196], "GR_0238": [1280, 720], "DSC_4737": [1800, 1196], "DSC_4706": [1800, 1196], "DSC_5224": [1800, 1196], "DSC_4797": [1800, 1196], "DSC_5179": [1800, 1196], "GR_0153F": [1800, 1350], "GR_0161F": [1800, 1350], "DSC_5216": [1800, 1196], "DSC_4725": [1800, 1196], "DSC_4728": [1800, 1196], "GR_0190": [1280, 720], "DSC_5166": [1800, 1196], "DSC_4623": [1800, 1196], "GR_0211F": [1800, 1350], "DSC_4715": [1800, 1196], "GR_0075": [1280, 720], "GR_0092": [1280, 720], "GR_0244": [1280, 720], "IMG_1162": [1800, 1196], "DSC_4714": [1800, 1196], "DSC_4721": [1800, 1196]}
+;
 const factual=[
  ["DSC_4831","Guilherme Cortez (PSOL-SP), de camisa branca e gravata, discursa na Praça da Cidadania ao lado de Marquito (PSOL-SC) e de Giovana Mondardo (PCdoB). Ao fundo, faixa com o nome de Lula."],
  ["DSC_4846","Cortez ergue o celular na direção do público enquanto fala ao microfone."],
@@ -239,7 +165,7 @@ const factual=[
  ["DSC_4714","O deputado estadual Marquito (PSOL-SC) fala ao microfone. Atrás dele, estudantes filmam o discurso com o celular."],
  ["DSC_4689","Cortez, com o adesivo de Lula na camisa, e Marquito acompanham as falas."],
  ["DSC_4637","Cartaz com a frase \"Lugar de fascista não é no Congresso\" erguido no meio do público."],
- ["DSC_4797","Plateia faz o \"L\" durante os discursos."],
+ ["DSC_4797","A plateia faz o \"L\" durante os discursos."],
  ["DSC_4623","O vereador de Florianópolis Camasão (PSOL-SC) posa com uma apoiadora fazendo o \"L\"."],
  ["IMG_1162","Uma participante canta ao microfone, vista entre as cabeças do público."]
 ];
@@ -260,7 +186,7 @@ const grande=[
  ["GR_0264","Fachada do estádio, no Estreito. O Memorial do Figueirense funciona dentro do Scarpelli."],
  ["GR_0038","Busto de Orlando Scarpelli, o dirigente que dá nome ao estádio, exposto no memorial."],
  ["GR_0099","A historiadora Lidiane Teixeira Costeira diante das vitrines de troféus do memorial."],
- ["GR_0092","Flâmulas trocadas com outros clubes, entre elas uma do Liverpool, da Inglaterra."],
+ ["GR_0092","Flâmulas de outros clubes no memorial. A do Liverpool foi dada ao Figueirense em reconhecimento à carreira de Roberto Firmino no clube inglês."],
  ["GR_0083F","A carteira de atleta profissional de Roberto Firmino, emitida pela Federação Catarinense de Futebol quando ele jogava pelo Figueirense. Depois do clube, o atacante passou por Hoffenheim e Liverpool e chegou à seleção brasileira."],
  ["GR_0130F","Maquete do Orlando Scarpelli em exposição no memorial."],
  ["GR_0075","Lidiane mexe em fotografias antigas no arquivo histórico, onde fica o material que não está em exposição."],
@@ -288,33 +214,22 @@ const perfil2=[
  ["DSC_4728","O grupo reunido na rua, à espera da próxima volta."],
  ["DSC_4706","De capuz, um dos meninos olha para baixo durante a pausa."]
 ];
+
 const all=[];
-const fig=(p,i,cls)=>`<figure class="${cls}"><button type="button" data-i="${i}" aria-label="Ampliar foto"><img src="fotos/${p[0]}.jpg" alt="${p[1].replace(/"/g,'&quot;')}" loading="${i<2?'eager':'lazy'}"></button><figcaption>${p[1]}</figcaption></figure>`;
 const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
-const buildGrid=(id,list)=>{
-  const start=all.length;list.forEach(p=>all.push(p));
-  const [first,...rest]=list;
-  document.getElementById(id).innerHTML=fig(first,start,'lead')+'<div class="grid">'+rest.map((p,k)=>fig(p,start+1+k,'')).join('')+'</div>';
-};
-const build=(id,list)=>{
-  const start=all.length;list.forEach(p=>all.push(p));const n=list.length;
-  document.getElementById(id).innerHTML='<div class="story">'+list.map((p,k)=>`<section class="step" aria-label="Foto ${k+1} de ${n}">
-    <figure class="frame"><div class="bg" style="background-image:url('fotos/${p[0]}.jpg')"></div>
-      <button type="button" data-i="${start+k}" aria-label="Ampliar foto"><img src="fotos/${p[0]}.jpg" alt="${esc(p[1])}" loading="${k<1?'eager':'lazy'}"></button></figure>
-    <div class="cap"><span class="count">${String(k+1).padStart(2,'0')} / ${String(n).padStart(2,'0')}</span><p>${p[1]}</p></div>
-  </section>`).join('')+'</div>';
-};
-buildGrid('g-factual',factual);buildGrid('g-documental',documental);buildGrid('g-perfil1',perfil1);buildGrid('g-perfil2',perfil2);build('g-grande',grande);
-const stepObs=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)),{rootMargin:'-35% 0px -35% 0px'});
-document.querySelectorAll('.step').forEach(el=>stepObs.observe(el));
-
-const pick=["DSC_4831","DSC_5224","DSC_4687","DSC_5179","DSC_4637","DSC_5234","DSC_4714","DSC_5201"];
-document.getElementById('sheet').innerHTML='<div class="tag"><span>Folha de contato</span><b>2026</b></div>'+pick.map(n=>`<img src="fotos/${n}.jpg" alt="" loading="eager">`).join('');
-
-const lb=document.getElementById('lb'),im=document.getElementById('lb-img'),cap=document.getElementById('lb-cap');
-let cur=0;
-const show=i=>{cur=(i+all.length)%all.length;im.src=`fotos/${all[cur][0]}.jpg`;im.alt=all[cur][1];cap.textContent=all[cur][1];};
-document.addEventListener('click',e=>{const b=e.target.closest('figure button');if(!b)return;show(+b.dataset.i);try{lb.showModal()}catch(err){lb.setAttribute('open','')}});
+const img=(p,i,lazy)=>{const [w,h]=D[p[0]]||[1800,1200];return `<button type="button" data-i="${i}" aria-label="Ampliar foto"><img src="fotos/${p[0]}.jpg" width="${w}" height="${h}" alt="${esc(p[1])}" loading="${lazy?'lazy':'eager'}"></button>`};
+const gal=(list,startAt)=>list.map((p,k)=>{const i=startAt+k;const wide=k===0||k%5===4;return `<figure class="${wide?'w':''}">${img(p,i,k>0)}<figcaption>${p[1]}</figcaption></figure>`}).join('');
+const add=list=>{const s=all.length;list.forEach(p=>all.push(p));return s};
+document.getElementById('g-factual').innerHTML=gal(factual,add(factual));
+document.getElementById('g-documental').innerHTML=gal(documental,add(documental));
+document.getElementById('g-perfil').innerHTML='<h3 class="subh">Colegas de lente</h3>'+gal(perfil1,add(perfil1))+'<h3 class="subh">Os meninos do grau</h3>'+gal(perfil2,add(perfil2));
+const gs=add(grande),n=grande.length,pad=x=>String(x).padStart(2,'0');
+document.getElementById('g-grande').innerHTML='<div class="story">'+grande.map((p,k)=>`<section class="step" aria-label="Imagem ${k+1} de ${n}"><figure class="frame"><div class="bg" style="background-image:url('fotos/${p[0]}.jpg')"></div>${img(p,gs+k,k>0)}</figure><div class="cap"><span class="n">${pad(k+1)} de ${pad(n)}</span><p>${p[1]}</p></div></section>`).join('')+'</div>';
+const ob=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)),{rootMargin:'-35% 0px -35% 0px'});
+document.querySelectorAll('.step').forEach(el=>ob.observe(el));
+const lb=document.getElementById('lb'),li=document.getElementById('lb-img'),lc=document.getElementById('lb-cap');let cur=0;
+const show=i=>{cur=(i+all.length)%all.length;li.src=`fotos/${all[cur][0]}.jpg`;li.alt=all[cur][1];lc.textContent=all[cur][1]};
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;show(+b.dataset.i);try{lb.showModal()}catch(err){lb.setAttribute('open','')}});
 document.getElementById('lb-prev').onclick=()=>show(cur-1);
 document.getElementById('lb-next').onclick=()=>show(cur+1);
 document.getElementById('lb-close').onclick=()=>lb.close();
