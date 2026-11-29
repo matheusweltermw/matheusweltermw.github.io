@@ -12,7 +12,7 @@
    Produto: portfólio de fotojornalismo de um estudante da UFSC
    Caráter: noturno, documental, direto
    Mundo: noite no campus, luz de sódio, folha de contato
-   Assinatura: linha de quadro em mono sob cada foto */
+   Assinatura: numeração das fotos em mono sob cada foto */
 :root{color-scheme:dark;--bg:#12110f;--deep:#0d0c0b;--card:#1c1a18;--ink:#efe9de;--sec:#aaa398;--mute:#8a847a;--line:rgba(239,233,222,.09);--amber:#e0a43a;--pad:max(4vw,24px);--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
@@ -110,7 +110,7 @@ dialog::backdrop{background:rgba(10,9,8,.96)}
 <section class="hero">
   <img src="fotos/DSC_5144.jpg" width="1800" height="900" alt="Lanternas de carros viram rastros de luz no trânsito do começo da noite, perto do campus Trindade">
   <div class="in"><h1>Matheus Welter</h1><p>Fotojornalismo em Florianópolis, 2026. Portfólio de Estudos Avançados em Fotojornalismo I, Jornalismo UFSC</p></div>
-  <span class="mono">Capa · DSC_5144 · trânsito perto do campus Trindade</span>
+  <span class="mono">Trânsito perto do campus Trindade</span>
 </section>
 
 <nav class="toc" aria-label="Índice">
@@ -185,7 +185,7 @@ const factual=[
  ["DSC_4637","Cartaz com a frase \"Lugar de fascista não é no Congresso\" erguido no meio do público."],
  ["DSC_4797","A plateia faz o \"L\" durante os discursos."],
  ["DSC_4623","O vereador de Florianópolis Camasão (PSOL-SC) posa com uma apoiadora fazendo o \"L\"."],
- ["IMG_1162","Uma participante canta ao microfone, vista entre as cabeças do público."]
+ ["IMG_1162","Uma integrante do movimento Revide SC discursa ao microfone, vista entre as cabeças do público."]
 ];
 const documental=[
  ["DSC_5144","Trânsito do começo da noite no entorno do campus. A câmera foi movida de propósito durante a exposição longa, e as lanternas dos carros viraram rastros de luz."],
@@ -221,7 +221,7 @@ const grande=[
 const perfil1=[
  ["DSC_4740","Um colega da disciplina sorri para a câmera, com a alça da Nikon no pescoço."],
  ["DSC_4735","De óculos e com a câmera a tiracolo, um colega olha para cima, entre as luzes do campus."],
- ["DSC_4737","Um colega fotografa no saguão de um dos centros de ensino da UFSC enquanto estudantes passam ao fundo."],
+ ["DSC_4737","Um colega fotografa no saguão do Centro de Eventos da UFSC enquanto estudantes passam ao fundo."],
  ["DSC_4741","No celular de um colega, a convocação para o ato \"Floripa com Lula\", marcado para o Largo da Catedral."]
 ];
 const perfil2=[
@@ -237,13 +237,13 @@ const all=[];
 const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const img=(p,i,lazy)=>{const [w,h]=D[p[0]]||[1800,1200];return `<button type="button" data-i="${i}" aria-label="Ampliar foto"><img src="fotos/${p[0]}.jpg" width="${w}" height="${h}" alt="${esc(p[1])}" loading="${lazy?'lazy':'eager'}"></button>`};
 const pad=x=>String(x).padStart(2,'0');
-const gal=(list,startAt)=>list.map((p,k)=>{const i=startAt+k;const wide=k===0||k%5===4;return `<figure class="${wide?'w':''}">${img(p,i,k>0)}<figcaption><span class="mono">Quadro ${pad(k+1)} de ${pad(list.length)} · ${p[0].replace('GR_','IMG_').replace(/F$/,'')}</span>${p[1]}</figcaption></figure>`}).join('');
+const gal=(list,startAt)=>list.map((p,k)=>{const i=startAt+k;const wide=k===0||k%5===4;return `<figure class="${wide?'w':''}">${img(p,i,k>0)}<figcaption><span class="mono">Foto ${pad(k+1)} de ${pad(list.length)}</span>${p[1]}</figcaption></figure>`}).join('');
 const add=list=>{const s=all.length;list.forEach(p=>all.push(p));return s};
 document.getElementById('g-factual').innerHTML=gal(factual,add(factual));
 document.getElementById('g-documental').innerHTML=gal(documental,add(documental));
 document.getElementById('g-perfil').innerHTML='<h3 class="subh">Colegas de lente</h3>'+gal(perfil1,add(perfil1))+'<h3 class="subh">Os meninos do grau</h3>'+gal(perfil2,add(perfil2));
 const gs=add(grande),n=grande.length;
-document.getElementById('g-grande').innerHTML='<div class="story">'+grande.map((p,k)=>`<section class="step" aria-label="Imagem ${k+1} de ${n}"><figure class="frame"><div class="bg" style="background-image:url('fotos/${p[0]}.jpg')"></div>${img(p,gs+k,k>0)}</figure><div class="cap"><span class="mono">Quadro ${pad(k+1)} de ${pad(n)}</span><p>${p[1]}</p></div></section>`).join('')+'</div>';
+document.getElementById('g-grande').innerHTML='<div class="story">'+grande.map((p,k)=>`<section class="step" aria-label="Imagem ${k+1} de ${n}"><figure class="frame"><div class="bg" style="background-image:url('fotos/${p[0]}.jpg')"></div>${img(p,gs+k,k>0)}</figure><div class="cap"><span class="mono">Foto ${pad(k+1)} de ${pad(n)}</span><p>${p[1]}</p></div></section>`).join('')+'</div>';
 const bar=document.getElementById('bar');const sb=()=>bar.classList.toggle('solid',scrollY>innerHeight*.6);addEventListener('scroll',sb,{passive:true});sb();
 const links=[...bar.querySelectorAll('nav a')];
 const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
