@@ -1,110 +1,128 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Matheus Welter · Fotojornalismo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=JetBrains+Mono:wght@400&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fafaf8,#0b0b0a);--ink:light-dark(#111110,#f1f0ec);--mute:light-dark(#6d6c68,#8f8e88);--line:light-dark(#e3e2dd,#262624);--pad:max(4vw,18px)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* unslop by Damir Sokolovsky (@heydamir), CC BY 4.0
+   Produto: portfólio de fotojornalismo de um estudante da UFSC
+   Caráter: noturno, documental, direto
+   Mundo: noite no campus, luz de sódio, folha de contato
+   Assinatura: linha de quadro em mono sob cada foto */
+:root{color-scheme:dark;--bg:#12110f;--deep:#0d0c0b;--card:#1c1a18;--ink:#efe9de;--sec:#aaa398;--mute:#8a847a;--line:rgba(239,233,222,.09);--amber:#e0a43a;--pad:max(4vw,24px);--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:56px}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 "Schibsted Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 "Instrument Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%;height:auto}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;line-height:16px;font-variant-numeric:tabular-nums;color:var(--mute)}
 
-.bar{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px 28px;flex-wrap:wrap;padding:14px var(--pad);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);font-size:14px}
-.bar b{font-weight:700;white-space:nowrap}
-.bar nav{display:flex;gap:4px 22px;flex-wrap:wrap}
-.bar nav a{color:var(--mute);padding:6px 0}
-.bar nav a:hover,.bar nav a:focus-visible{color:var(--ink)}
+.bar{position:fixed;inset:0 0 auto;z-index:20;height:64px;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:0 var(--pad);font-size:14px;transition:background-color .3s var(--ease),border-color .3s var(--ease);border-bottom:1px solid transparent}
+.bar.solid{background:rgba(18,17,15,.92);backdrop-filter:blur(8px);border-color:var(--line)}
+.bar .name{font-weight:500;white-space:nowrap}
+.bar nav{display:flex;gap:24px}
+.bar nav a{color:var(--sec);padding:8px 0;transition:color .15s var(--ease)}
+.bar nav a:hover,.bar nav a:focus-visible,.bar nav a.on{color:var(--ink)}
+.bar nav a.on{box-shadow:inset 0 -1px 0 var(--amber)}
 
-.hero{padding:clamp(48px,9vw,120px) var(--pad) clamp(40px,6vw,72px)}
-.hero h1{margin:0;font-weight:800;font-size:clamp(54px,11.5vw,172px);line-height:.88;letter-spacing:-.045em}
-.hero .about{display:flex;flex-wrap:wrap;gap:6px 36px;margin-top:clamp(24px,3vw,40px);font-size:15px;color:var(--mute)}
-.hero .about span:first-child{color:var(--ink)}
+.hero{position:relative;height:100vh;min-height:560px;overflow:hidden;background:var(--deep)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 70%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(13,12,11,.82),rgba(13,12,11,.6) 35%,rgba(13,12,11,0) 58%,rgba(13,12,11,0) 72%,var(--bg))}
+.hero h1,.hero p{text-shadow:0 1px 24px rgba(0,0,0,.6)}
+.hero .in{position:absolute;z-index:1;left:var(--pad);right:var(--pad);top:max(128px,18vh)}
+.hero h1{margin:0;font:400 clamp(48px,8vw,112px)/1.02 "Newsreader",Georgia,serif;letter-spacing:-.03em}
+.hero p{margin:16px 0 0;font-size:18px;line-height:28px;color:var(--sec);max-width:36rem}
+.hero .mono{position:absolute;z-index:1;left:var(--pad);bottom:32px;color:var(--sec)}
 
-.toc{border-top:1px solid var(--ink);margin:0 var(--pad)}
-.toc a{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr) 120px;gap:20px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
-.toc .k{font-size:14px;color:var(--mute)}
-.toc .t{font-size:clamp(20px,2.4vw,30px);font-weight:500;letter-spacing:-.015em;line-height:1.15}
-.toc img{width:120px;height:72px;object-fit:cover;filter:grayscale(1);transition:filter .3s}
-.toc a:hover img,.toc a:focus-visible img{filter:none}
+.toc{margin:0 var(--pad);padding-top:64px}
+.toc a{display:grid;grid-template-columns:200px minmax(0,1fr) 128px;gap:24px;align-items:center;padding:20px 0;border-top:1px solid var(--line)}
+.toc a:last-child{border-bottom:1px solid var(--line)}
+.toc .mono{color:var(--mute)}
+.toc .t{font:400 clamp(22px,2.6vw,32px)/1.15 "Newsreader",Georgia,serif;transition:color .15s var(--ease)}
+.toc a:hover .t,.toc a:focus-visible .t{color:var(--amber)}
+.toc img{width:128px;height:80px;object-fit:cover;border-radius:4px;opacity:.8;transition:opacity .15s var(--ease)}
+.toc a:hover img{opacity:1}
 
-.pauta{padding:clamp(72px,10vw,140px) var(--pad) 0}
-.ph{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px clamp(24px,5vw,80px);margin-bottom:clamp(36px,5vw,64px)}
-.ph .k{font-size:14px;color:var(--mute);margin:0 0 14px}
-.ph h2{margin:0;font-weight:700;font-size:clamp(34px,5vw,68px);line-height:1;letter-spacing:-.035em;text-wrap:balance}
-.ph .where{margin:16px 0 0;font-size:15px;color:var(--mute)}
-.ph .txt{align-self:end}
-.ph .txt p{margin:0 0 14px;max-width:58ch}
+.pauta{padding:128px var(--pad) 0}
+.ph{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:24px 64px;margin-bottom:64px;align-items:end}
+.ph .mono{margin:0 0 16px}
+.ph h2{margin:0;font:400 clamp(36px,4.6vw,64px)/1.06 "Newsreader",Georgia,serif;letter-spacing:-.02em;text-wrap:balance}
+.ph .where{margin:16px 0 0;font-size:14px;color:var(--mute)}
+.ph .txt p{margin:0 0 16px;max-width:60ch;color:var(--sec);font-size:16px;line-height:26px}
 
-.gal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(40px,5vw,72px) clamp(14px,2vw,28px);align-items:start}
+.gal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:64px 24px;align-items:start}
 .gal figure{margin:0;grid-column:span 6}
 .gal figure.w{grid-column:1/-1;justify-self:center;width:fit-content;max-width:100%}
 .gal figure.w img{max-height:88vh;width:auto}
-.gal figure.w figcaption{max-width:62ch}
-.gal figure:nth-child(5n+3){margin-top:clamp(0px,8vw,120px)}
+.gal figure:nth-child(5n+3){margin-top:96px}
 .gal button{all:unset;cursor:zoom-in;display:block;width:100%}
-.gal button:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
-figcaption{margin-top:10px;font-size:14px;line-height:1.45;color:var(--mute)}
-.subh{grid-column:1/-1;margin:clamp(24px,4vw,48px) 0 -8px;font-size:15px;font-weight:500;border-top:1px solid var(--line);padding-top:14px}
+.gal button img{border-radius:2px}
+.gal button:focus-visible{outline:2px solid var(--amber);outline-offset:4px}
+figcaption{margin-top:12px;font-size:14px;line-height:20px;color:var(--sec);max-width:62ch}
+figcaption .mono{display:block;margin-bottom:4px}
+.subh{grid-column:1/-1;margin:48px 0 -32px;padding-top:16px;border-top:1px solid var(--line);font:400 24px/1.2 "Newsreader",Georgia,serif}
 
 /* scrollytelling */
 .story{margin:0 calc(-1 * var(--pad))}
 .step{position:relative;height:175vh}
-.frame{position:sticky;top:0;height:100vh;margin:0;overflow:hidden;background:#0b0b0a;display:flex;align-items:center;justify-content:center}
-.frame .bg{position:absolute;inset:-60px;background-size:cover;background-position:center;filter:blur(40px) brightness(.35)}
+.frame{position:sticky;top:0;height:100vh;margin:0;overflow:hidden;background:var(--deep);display:flex;align-items:center;justify-content:center}
+.frame .bg{position:absolute;inset:-64px;background-size:cover;background-position:center;filter:blur(40px) brightness(.3)}
 .frame button{all:unset;position:relative;cursor:zoom-in;display:block}
-.frame img{max-width:100vw;max-height:100vh;width:auto;height:auto;opacity:.2;transform:scale(1.03);transition:opacity 1s ease,transform 1.6s ease}
+.frame::after{content:"";position:absolute;inset:auto 0 0;height:55%;background:linear-gradient(to top,rgba(13,12,11,.85),rgba(13,12,11,0));pointer-events:none;opacity:0;transition:opacity .4s var(--ease)}
+.step.on .frame::after{opacity:1}
+.frame img{max-width:100vw;max-height:100vh;width:auto;height:auto;opacity:.15;transform:scale(1.02);transition:opacity .5s var(--ease),transform .5s var(--ease)}
 .step.on .frame img{opacity:1;transform:none}
-.cap{position:absolute;left:var(--pad);right:var(--pad);bottom:16vh;z-index:2;color:#f4f3ef;max-width:46ch;opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease;text-shadow:0 1px 18px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.6)}
+.cap{position:absolute;left:var(--pad);right:var(--pad);bottom:16vh;z-index:2;max-width:44ch;opacity:0;transform:translateY(12px);transition:opacity .4s var(--ease),transform .4s var(--ease);text-shadow:0 1px 16px rgba(0,0,0,.9)}
 .step.on .cap{opacity:1;transform:none}
-.cap .n{font-size:13px;opacity:.75}
-.cap p{margin:6px 0 0;font-size:clamp(17px,1.6vw,21px);line-height:1.4;font-weight:500}
+.cap .mono{color:var(--amber);text-shadow:none}
+.cap p{margin:8px 0 0;font:400 clamp(18px,1.6vw,22px)/1.4 "Newsreader",Georgia,serif;color:var(--ink)}
 
-footer{margin-top:clamp(80px,10vw,140px);padding:28px var(--pad) 40px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:14px;color:var(--mute)}
+footer{margin-top:128px;padding:32px var(--pad) 40px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:14px;color:var(--mute)}
+footer a{color:var(--sec)}
 
-dialog{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh;color:#f1f0ec}
-dialog::backdrop{background:rgba(6,6,5,.96)}
+dialog{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh;color:var(--ink)}
+dialog::backdrop{background:rgba(10,9,8,.96)}
 .lb{display:grid;grid-template-rows:minmax(0,1fr) auto;height:100%;padding:16px var(--pad)}
 .lb img{max-width:100%;max-height:100%;margin:auto;object-fit:contain;align-self:center;justify-self:center}
-.lb .row{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;padding-top:14px;font-size:15px}
-.lb p{margin:0;max-width:80ch;color:#cfcec8}
-.lb .ctl{display:flex;gap:6px;flex:none}
-.lb button{font:500 14px "Schibsted Grotesk",sans-serif;color:#f1f0ec;background:none;border:1px solid #3a3a37;border-radius:999px;min-width:44px;min-height:44px;padding:0 16px;cursor:pointer}
-.lb button:hover{background:#1d1d1b}
-.lb button:focus-visible{outline:2px solid #f1f0ec}
+.lb .row{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;padding-top:16px;font-size:14px}
+.lb p{margin:0;max-width:80ch;color:var(--sec)}
+.lb .ctl{display:flex;gap:8px;flex:none}
+.lb button{font:500 14px "Instrument Sans",sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;min-width:44px;height:44px;padding:0 16px;cursor:pointer;transition:background-color .15s var(--ease)}
+.lb button:hover{background:#262421}
+.lb button:active{transform:scale(.97)}
+.lb button:focus-visible{outline:2px solid var(--amber)}
 
-@media(max-width:800px){.ph{grid-template-columns:minmax(0,1fr)}.toc a{grid-template-columns:minmax(0,1fr) 96px}.toc .k{grid-column:1/-1;margin-bottom:-12px}.toc img{width:96px;height:60px}}
-@media(max-width:600px){.bar{flex-wrap:nowrap}.bar nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:16px}.bar nav a{flex:none}.gal figure,.gal figure.w{grid-column:1/-1;justify-self:center;width:fit-content;max-width:100%}.gal figure:nth-child(5n+3){margin-top:0}.step{height:150vh}.cap{bottom:8vh}.lb .row{flex-direction:column}}
-@media (prefers-reduced-motion:reduce){.frame img,.cap,.toc img{transition:none;opacity:1;transform:none}}
+@media(max-width:860px){.ph{grid-template-columns:minmax(0,1fr)}.toc a{grid-template-columns:minmax(0,1fr) 96px}.toc .mono{grid-column:1/-1;margin-bottom:-16px}.toc img{width:96px;height:64px}}
+@media(max-width:600px){.bar nav{overflow-x:auto;scrollbar-width:none;gap:16px}.bar nav a{flex:none}.bar .name{display:none}.pauta{padding-top:96px}.gal{gap:48px 0}.gal figure,.gal figure.w{grid-column:1/-1}.gal figure:nth-child(5n+3){margin-top:0}.hero .in{top:112px}.hero h1{font-size:44px}.step{height:150vh}.cap{bottom:8vh}.lb .row{flex-direction:column}}
+@media (prefers-reduced-motion:reduce){.frame img,.cap{transition:none;opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<header class="bar"><a href="#topo"><b>Matheus Welter</b></a>
+<header class="bar" id="bar"><a class="name" href="#topo">Matheus Welter</a>
 <nav aria-label="Pautas"><a href="#factual">Factual</a><a href="#documental">Documental</a><a href="#perfil">Perfil</a><a href="#grande-reportagem">Grande reportagem</a></nav></header>
 
 <main id="topo">
 <section class="hero">
-  <h1>Matheus<br>Welter</h1>
-  <div class="about"><span>Estudos Avançados em Fotojornalismo I</span><span>Jornalismo, UFSC</span><span>Todas as fotos: Matheus Welter</span></div>
+  <img src="fotos/DSC_5144.jpg" width="1800" height="900" alt="Lanternas de carros viram rastros de luz no trânsito do começo da noite, perto do campus Trindade">
+  <div class="in"><h1>Matheus Welter</h1><p>Fotojornalismo em Florianópolis, 2026. Portfólio de Estudos Avançados em Fotojornalismo I, Jornalismo UFSC</p></div>
+  <span class="mono">Capa · DSC_5144 · trânsito perto do campus Trindade</span>
 </section>
 
 <nav class="toc" aria-label="Índice">
-  <a href="#factual"><span class="k">Factual</span><span class="t">Na UFSC, Guilherme Cortez faz campanha pela virada de Lula</span><img src="fotos/DSC_4831.jpg" alt=""></a>
-  <a href="#documental"><span class="k">Documental</span><span class="t">A UFSC depois que escurece</span><img src="fotos/DSC_5224.jpg" alt=""></a>
-  <a href="#perfil"><span class="k">Perfil</span><span class="t">Colegas de lente e os meninos do grau</span><img src="fotos/DSC_4725.jpg" alt=""></a>
-  <a href="#grande-reportagem"><span class="k">Grande reportagem</span><span class="t">A memória do Figueirense guardada no Scarpelli</span><img src="fotos/GR_0099.jpg" alt=""></a>
+  <a href="#factual"><span class="mono">Factual</span><span class="t">Na UFSC, Guilherme Cortez faz campanha pela virada de Lula</span><img src="fotos/DSC_4831.jpg" alt=""></a>
+  <a href="#documental"><span class="mono">Documental</span><span class="t">A UFSC depois que escurece</span><img src="fotos/DSC_5224.jpg" alt=""></a>
+  <a href="#perfil"><span class="mono">Perfil</span><span class="t">Colegas de lente e os meninos do grau</span><img src="fotos/DSC_4725.jpg" alt=""></a>
+  <a href="#grande-reportagem"><span class="mono">Grande reportagem</span><span class="t">A memória do Figueirense guardada no Scarpelli</span><img src="fotos/GR_0099.jpg" alt=""></a>
 </nav>
 
 <section class="pauta" id="factual">
   <div class="ph">
-    <div><p class="k">Factual</p><h2>Na UFSC, Guilherme Cortez faz campanha pela virada de Lula</h2><p class="where">Praça da Cidadania, campus Trindade, Florianópolis</p></div>
+    <div><p class="mono">Factual</p><h2>Na UFSC, Guilherme Cortez faz campanha pela virada de Lula</h2><p class="where">Praça da Cidadania, campus Trindade, Florianópolis</p></div>
     <div class="txt">
       <p>O deputado federal eleito Guilherme Cortez (PSOL-SP) trouxe a "Caravana para Fazer Acontecer" à Praça da Cidadania, no campus Trindade da UFSC, entre o primeiro e o segundo turno da eleição presidencial de 2026. Veio pedir votos para Lula (PT), que tinha terminado o primeiro turno atrás de Flávio Bolsonaro (PL), e dividiu o microfone com a deputada estadual Carolline Sardá (PSOL-SC), o deputado estadual Marquito (PSOL-SC) e Giovana Mondardo (PCdoB), também eleita deputada federal, por Santa Catarina.</p>
       <p>O ato foi à noite. Em 25 de outubro, Lula venceu o segundo turno com 51,75% dos votos válidos.</p>
@@ -115,7 +133,7 @@ dialog::backdrop{background:rgba(6,6,5,.96)}
 
 <section class="pauta" id="documental">
   <div class="ph">
-    <div><p class="k">Documental</p><h2>A UFSC depois que escurece</h2><p class="where">Campus Trindade e Biblioteca Universitária, 15 de setembro de 2026</p></div>
+    <div><p class="mono">Documental</p><h2>A UFSC depois que escurece</h2><p class="where">Campus Trindade e Biblioteca Universitária, 15 de setembro de 2026</p></div>
     <div class="txt">
       <p>Numa terça-feira à noite, o campus Trindade ainda tem aula nos prédios de tijolo à vista, e a Biblioteca Universitária (BU) segue com mesas ocupadas por estudantes de notebook aberto. Do lado de fora, quem atravessa o campus a pé depende da luz dos postes.</p>
     </div>
@@ -125,7 +143,7 @@ dialog::backdrop{background:rgba(6,6,5,.96)}
 
 <section class="pauta" id="perfil">
   <div class="ph">
-    <div><p class="k">Perfil</p><h2>Colegas de lente e os meninos do grau</h2><p class="where">Campus Trindade da UFSC, noite de 20 de outubro de 2026</p></div>
+    <div><p class="mono">Perfil</p><h2>Colegas de lente e os meninos do grau</h2><p class="where">Campus Trindade da UFSC, noite de 20 de outubro de 2026</p></div>
     <div class="txt">
       <p>Dois ensaios feitos na mesma noite, num exercício da disciplina. O primeiro é sobre colegas de turma que também estavam fotografando. O segundo acompanha meninos que empinavam bicicleta na Rua Engenheiro Agrônomo Andrei Cristian Ferreira, em frente ao Centro de Eventos da UFSC, num trecho fechado com cones. Os meninos não são identificados.</p>
     </div>
@@ -135,7 +153,7 @@ dialog::backdrop{background:rgba(6,6,5,.96)}
 
 <section class="pauta" id="grande-reportagem">
   <div class="ph">
-    <div><p class="k">Grande reportagem</p><h2>A memória do Figueirense guardada no Scarpelli</h2><p class="where">Memorial do Figueirense, Estádio Orlando Scarpelli, Estreito, Florianópolis</p></div>
+    <div><p class="mono">Grande reportagem</p><h2>A memória do Figueirense guardada no Scarpelli</h2><p class="where">Memorial do Figueirense, Estádio Orlando Scarpelli, Estreito, Florianópolis</p></div>
     <div class="txt">
       <p>O Memorial do Figueirense fica dentro do Estádio Orlando Scarpelli, no Estreito. Foi inaugurado em 12 de junho de 2001, no aniversário de 80 anos do clube, e guarda troféus, camisas, flâmulas, fotografias e documentos de mais de um século de história. Quem cuida do acervo é a historiadora Lidiane Teixeira Costeira.</p>
       <p>A visita passou pelas salas do memorial e pelo arquivo histórico, onde fica o que não está em exposição, e depois seguiu pelo estádio num dia sem jogo, quando a manutenção trocava a cor dos degraus da arquibancada de amarelo para cinza. Na arquibancada estava Rô, fundadora da Torcida Elas, a primeira torcida feminina do Figueirense. Parte das imagens são frames de vídeo.</p>
@@ -145,7 +163,7 @@ dialog::backdrop{background:rgba(6,6,5,.96)}
 </section>
 </main>
 
-<footer><span>Matheus Almeida Welter</span><span>Estudos Avançados em Fotojornalismo I · Jornalismo UFSC · 2026</span></footer>
+<footer><span>Matheus Almeida Welter · Todas as fotos do autor</span><span>Estudos Avançados em Fotojornalismo I · Jornalismo UFSC · 2026</span><span>Design ajustado com <a href="https://github.com/heydamir/unslop">unslop</a> de @heydamir</span></footer>
 
 <dialog id="lb" aria-label="Foto ampliada">
   <div class="lb"><img id="lb-img" alt="">
@@ -218,13 +236,18 @@ const perfil2=[
 const all=[];
 const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const img=(p,i,lazy)=>{const [w,h]=D[p[0]]||[1800,1200];return `<button type="button" data-i="${i}" aria-label="Ampliar foto"><img src="fotos/${p[0]}.jpg" width="${w}" height="${h}" alt="${esc(p[1])}" loading="${lazy?'lazy':'eager'}"></button>`};
-const gal=(list,startAt)=>list.map((p,k)=>{const i=startAt+k;const wide=k===0||k%5===4;return `<figure class="${wide?'w':''}">${img(p,i,k>0)}<figcaption>${p[1]}</figcaption></figure>`}).join('');
+const pad=x=>String(x).padStart(2,'0');
+const gal=(list,startAt)=>list.map((p,k)=>{const i=startAt+k;const wide=k===0||k%5===4;return `<figure class="${wide?'w':''}">${img(p,i,k>0)}<figcaption><span class="mono">Quadro ${pad(k+1)} de ${pad(list.length)} · ${p[0].replace('GR_','IMG_').replace(/F$/,'')}</span>${p[1]}</figcaption></figure>`}).join('');
 const add=list=>{const s=all.length;list.forEach(p=>all.push(p));return s};
 document.getElementById('g-factual').innerHTML=gal(factual,add(factual));
 document.getElementById('g-documental').innerHTML=gal(documental,add(documental));
 document.getElementById('g-perfil').innerHTML='<h3 class="subh">Colegas de lente</h3>'+gal(perfil1,add(perfil1))+'<h3 class="subh">Os meninos do grau</h3>'+gal(perfil2,add(perfil2));
-const gs=add(grande),n=grande.length,pad=x=>String(x).padStart(2,'0');
-document.getElementById('g-grande').innerHTML='<div class="story">'+grande.map((p,k)=>`<section class="step" aria-label="Imagem ${k+1} de ${n}"><figure class="frame"><div class="bg" style="background-image:url('fotos/${p[0]}.jpg')"></div>${img(p,gs+k,k>0)}</figure><div class="cap"><span class="n">${pad(k+1)} de ${pad(n)}</span><p>${p[1]}</p></div></section>`).join('')+'</div>';
+const gs=add(grande),n=grande.length;
+document.getElementById('g-grande').innerHTML='<div class="story">'+grande.map((p,k)=>`<section class="step" aria-label="Imagem ${k+1} de ${n}"><figure class="frame"><div class="bg" style="background-image:url('fotos/${p[0]}.jpg')"></div>${img(p,gs+k,k>0)}</figure><div class="cap"><span class="mono">Quadro ${pad(k+1)} de ${pad(n)}</span><p>${p[1]}</p></div></section>`).join('')+'</div>';
+const bar=document.getElementById('bar');const sb=()=>bar.classList.toggle('solid',scrollY>innerHeight*.6);addEventListener('scroll',sb,{passive:true});sb();
+const links=[...bar.querySelectorAll('nav a')];
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('.pauta').forEach(el=>so.observe(el));
 const ob=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)),{rootMargin:'-35% 0px -35% 0px'});
 document.querySelectorAll('.step').forEach(el=>ob.observe(el));
 const lb=document.getElementById('lb'),li=document.getElementById('lb-img'),lc=document.getElementById('lb-cap');let cur=0;
